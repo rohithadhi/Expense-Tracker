@@ -1,0 +1,126 @@
+body {
+    font-family: "comfortaa", sans-serif;
+}
+.header {
+    background: #476ef7;
+    color: white;
+    padding-left: 25px;
+    font-size: xx-large;
+}
+.input-form {
+    display: flex;
+    border: 1px solid black;
+    justify-content: space-around;
+    width: 95%;
+    margin: auto;
+    border-radius: 8px;
+    box-shadow: 0px 0px 4px #476ef7;
+    margin-top: 15px;
+    padding: 25px 0px;
+
+}
+
+#add-button {
+    background: #476ef7;
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    color: white;
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5);
+    margin-left: 10px;
+    font-size: x-large;
+}
+.inputs {
+    width: 30%;
+}
+
+.cards{
+    display: flex;
+    width: 95%;
+    margin: auto; 
+    justify-content: space-between;
+}
+
+.card{
+    background: #476ef7;
+    border: 0px;
+    height: 150px;
+}
+.card-body {
+    color: white;
+}
+
+.transaction-table {
+    width: 95%;
+    margin: auto;
+    border: 1px solid black;
+    border-radius: 8px;
+    overflow: hidden;
+    font-weight: 900;
+    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.35);
+
+}
+
+#header-row {
+    background: #476ef7;
+    padding: 15px 0px;
+}
+
+#header-row th {
+    padding: 15px 10px;
+    color: white;
+}
+@media only screen and (max-width: 768px) {
+    .header {
+        background: yellow;
+        color: black;
+
+    }
+    .input-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+    }
+    .inputs {
+        
+        width: 80%;
+        margin-bottom: 15px;
+    }
+    .cards {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        
+    }
+    .card {
+        width: 80%;
+        margin-bottom: 15px;
+        background: yellow;
+        color: black;
+    }
+
+    #add-button {
+        background: yellow;
+        color: black;
+        height: 50px;
+        width: 80%;
+        border-radius: 8px;
+        box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.25);
+    
+    }
+
+    #header-row {
+        background: yellow;
+    
+    }
+
+    #header-row th {
+        color: black;
+    }
+    
+    .card-body {
+        color: black;
+    }
+}
