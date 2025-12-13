@@ -22,23 +22,23 @@
 
 
         <div class="form-floating inputs">
-            <input type="date" class="form-control" id="floatingInput" placeholder="name@example.com">
+            <input type="date" class="form-control dateInput" id="floatingInput" placeholder="name@example.com">
             <label for="floatingInput">Date</label>
         </div>
 
         <div class="form-floating inputs">
-            <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+            <input type="email" class="form-control amountInput " id="floatingInput" placeholder="name@example.com">
             <label for="floatingInput">Amount</label>
         </div>
 
-        <select class="form-select inputs" aria-label="Default select example">
+        <select class="form-select inputs transactionType" aria-label="Default select example">
             <option selected>Transaction Type</option>
-            <option value="1">Income</option>
-            <option value="2">Expense</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
         </select>
 
         
-        <button class="btn" id="add-button">+</button>
+        <button class="btn" id="add-button" onclick="addRow()">+</button>
 
     </div>
 
@@ -50,7 +50,7 @@
           </h5>
           <h1 class="m-0">
             <img src="./rupee-symbol.png" alt="" width="35px">
-            <span id="totalIncome" class="m-0">10,499</span>
+            <span id="totalIncome" class="m-0">0</span>
           </h1>
           
         </div>
@@ -63,7 +63,7 @@
           </h5>
           <h1 class="m-0">
             <img src="./rupee-symbol.png" alt="" width="35px">
-            <span id="expense" class="m-0">5,499</span>
+            <span id="expense" class="m-0">0</span>
           </h1>
           
         </div>
@@ -76,7 +76,7 @@
           </h5>
           <h1 class="m-0">
             <img src="./rupee-symbol.png" alt="" width="35px">
-            <span id="balance" class="m-0">5,000</span>
+            <span id="balance" class="m-0">0</span>
           </h1>
           
         </div>
@@ -84,7 +84,7 @@
 
     </div>
 
-    <table class="transaction-table mt-3">
+    <table class="transaction-table mt-3" id="table">
         <tr id="header-row">
           <th>Amount</th>
           <th>Transaction Type</th>
@@ -92,56 +92,67 @@
           <th>Action</th>
         </tr>
 
-        <tr>
-          <td>10,499</td>
-          <td>Income</td>
-          <td>9-12-2025</td>
-          <td>
-            <button class="btn btn-md delete-button">
-              <img src="./delete.png" alt="" width="35px">
-
-            </button>
-          </td>
-        </tr>
-
-        <tr>
-          <td>499</td>
-          <td>Expense</td>
-          <td>9-12-2025</td>
-          <td>
-            <button class="btn btn-md delete-button">
-              <img src="./delete.png" alt="" width="35px">
-
-            </button>
-          </td>
-        </tr>
-
-        <tr>
-          <td>499</td>
-          <td>Expense</td>
-          <td>9-12-2025</td>
-          <td>
-            <button class="btn btn-md delete-button">
-              <img src="./delete.png" alt="" width="35px">
-
-            </button>
-          </td>
-        </tr>
-
-        <tr>
-          <td>499</td>
-          <td>Expense</td>
-          <td>9-12-2025</td>
-          <td>
-            <button class="btn btn-md delete-button">
-              <img src="./delete.png" alt="" width="35px">
-
-            </button>
-          </td>
-        </tr>
+        
 
 
       </table>
+
+      <script>
+        let table = document.getElementById("table");
+        console.log("Table: ", table);
+        function deleteRow(row){
+          console.log("Delete row called");
+          console.log(row);
+          row.remove();
+        }
+
+        function addRow() {
+          let date = document.getElementsByClassName("dateInput")[0].value;
+          let amount = document.getElementsByClassName("amountInput")[0].value;
+          let transactionType = document.getElementsByClassName("transactionType")[0].value;
+          if(date === "" || amount === "" || transactionType === "Transaction Type"){
+            alert("Please fill all the fields");
+            return;
+          }
+          let row = document.createElement("tr");
+          let amountCell = document.createElement("td");
+          amountCell.innerText = amount;
+          let tType = document.createElement("td");
+          tType.innerText = transactionType;
+          let dateCell = document.createElement("td");
+          dateCell.innerText = date;
+          row.appendChild(amountCell);
+          
+          row.appendChild(tType);
+          row.appendChild(dateCell);
+          table.appendChild(row);
+          let binCell = document.createElement("td");
+          let deleteButton = document.createElement("button");
+    
+          binCell.appendChild(deleteButton);
+          row.appendChild(binCell);
+          let image = document.createElement("img");
+          image.src = "./delete.png";
+          image.style.width = "35px";
+          image.style.height = "35px";
+          deleteButton.classList.add("delete-button");
+          deleteButton.onclick = () => deleteRow(row);
+          deleteButton.style.border = "none";
+          deleteButton.appendChild(image);
+          console.log("line 124: ", amountCell, tType, dateCell);
+
+          let totalIncome = document.getElementById("totalIncome").innerText;
+          let expense = document.getElementById("expense").innerText;
+          let balance = document.getElementById("balance").innerText;
+          if(transactionType == "Income"){
+            document.getElementById("totalIncome").innerText = parseInt(totalIncome) + parseInt(amount);
+            document.getElementById("balance").innerText = parseInt(balance) +  parseInt(amount);
+          } else if(transactionType == "Expense"){
+            document.getElementById("expense").innerText = parseInt(expense) + parseInt(amount);
+            document.getElementById("balance").innerText = parseInt(balance) - parseInt(amount);
+          }
+        }
+      </script>
 
 
 
